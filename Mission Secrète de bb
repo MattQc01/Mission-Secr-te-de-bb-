@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier confidentiel</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+      radial-gradient(circle at top, #242424 0, #101010 45%, #050505 100%);
+    color: #f5f5f5;
+  }
+  .card {
+    width: min(520px, 100%);
+    background: rgba(20,20,20,.94);
+    border: 1px solid #3b3b3b;
+    border-radius: 22px;
+    padding: 34px 28px;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(0,0,0,.55);
+  }
+  .badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #252525;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  h1 { margin: 20px 0 10px; font-size: 30px; }
+  p { color: #bdbdbd; line-height: 1.6; }
+  input {
+    width: 100%;
+    padding: 15px 16px;
+    margin-top: 12px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    background: #0c0c0c;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+  }
+  input:focus { border-color: #777; }
+  button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: #111;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { opacity: .9; }
+  .error {
+    display: none;
+    color: #ff7777;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  #reward { display: none; }
+  .success { font-size: 44px; margin-bottom: 4px; }
+  .code {
+    margin: 22px 0;
+    padding: 18px 12px;
+    border-radius: 14px;
+    background: #090909;
+    border: 1px dashed #555;
+    font-family: "Courier New", monospace;
+    font-size: clamp(16px, 4vw, 23px);
+    letter-spacing: 1px;
+    word-break: break-all;
+  }
+  .small { font-size: 13px; color: #888; }
+  .heart { color: #ff6b81; }
+</style>
+</head>
+<body>
+
+<div class="card" id="login">
+  <div class="badge">Dossier confidentiel</div>
+  <h1>🔒 Accès restreint</h1>
+  <p>
+    Trouve toutes les indices pour réussir à me déverrouiller! Seras tu capable ?
+    <br><br>
+    Entre maintenant le <strong>mot de passe final</strong>.
+  </p>
+
+  <input id="password" type="password" placeholder="Mot de passe" autocomplete="off">
+  <button onclick="unlock()">DÉVERROUILLER</button>
+  <div class="error" id="error">❌ Mauvais mot de passe. Le dossier reste verrouillé.</div>
+</div>
+
+<div class="card" id="reward">
+  <div class="success">🎉</div>
+  <div class="badge">Accès autorisé</div>
+  <h1>Mission accomplie ❤️</h1>
+  <p>
+    Tu as réussi à débloquer ton cadeau.
+    <br><br>
+    <strong>Félicitation ma princesse </strong> 
+  </p>
+
+  <div class="code" id="nitroCode">Pour décoivrir ton cadeau va voir sous mes bas dans le 1er tirroir 🧦</div>
+
+  <p class="small">
+    Je t'aime beaucoup tu as été très bonne j'espère te faire plaisir
+  </p>
+  <p class="small">
+    Fait avec beaucoup trop d'efforts juste pour te faire patienter. 😂
+  </p>
+</div>
+
+<script>
+  // ===== À MODIFIER =====
+  const PASSWORD = "ZH21BL";
+  const NITRO_CODE = "Pour découvrir ton cadeau va voir sous mes bas dans le 1er tirroir 🧦";
+  // ======================
+
+  document.getElementById("nitroCode").textContent = NITRO_CODE;
+
+  function unlock() {
+    const entered = document.getElementById("password").value.trim();
+
+    if (entered.toLowerCase() === PASSWORD.toLowerCase()) {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("reward").style.display = "block";
+    } else {
+      document.getElementById("error").style.display = "block";
+    }
+  }
+
+  document.getElementById("password").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") unlock();
+  });
+</script>
+
+</body>
+</html>
